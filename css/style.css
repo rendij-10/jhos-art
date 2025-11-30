@@ -1,0 +1,354 @@
+/* ======== Variables y Estilos Globales ======== */
+:root {
+    --color-claro: #DCCAE9; /* Blanco/Lila muy claro (Texto) */
+    --color-principal: #724C9D; /* Morado principal (Botones, CTA) */
+    --color-oscuro: #2C1B47; /* Morado Oscuro (Contenedores de cristal) */
+    --color-acento: #9356A0; /* Morado de Acento (Hover, Bordes) */
+    --color-fondo: #0B0205; /* Negro Profundo (Fondo Base) */
+
+    /* Fuentes existentes */
+    --fuente-titulo: 'Licorice', cursive;
+    --fuente-principal: 'Anton', sans-serif;
+    --fuente-menu: 'Montserrat Alternates', sans-serif;
+
+    /* Bootstrap Overrides para mantener la paleta */
+    --bs-primary: var(--color-principal);
+    --bs-secondary: var(--color-oscuro);
+    --bs-light: var(--color-claro);
+    --bs-dark: var(--color-fondo);
+    --bs-body-color: var(--color-claro);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-menu);
+    background-color: var(--color-fondo);
+    color: var(--color-claro);
+    
+    /* Configuración de Fondo Fijo */
+    background-image: linear-gradient(rgba(11, 2, 5, 0.7), rgba(44, 27, 71, 0.8)), url('../img/es.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ======================================= */
+/* ======== BOOTSTRAP OVERRIDES ======== */
+/* ======================================= */
+
+/* Navbar - Fijo y Estilo Oscuro */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(11, 2, 5, 0.7); /* Fondo semi-transparente para el header */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.navbar-brand img {
+    height: 60px; /* Reducido para mejor look */
+    width: auto;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.1);
+}
+
+.nav-link {
+    font-family: var(--fuente-menu);
+    color: var(--color-claro) !important;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: var(--color-principal);
+    color: white !important;
+}
+
+/* Estilo para el icono de cámara en el menú */
+.nav-link .fa-camera {
+    color: var(--color-acento);
+    margin-right: 8px;
+}
+
+/* Botones CTA (Call to Action) - General */
+.cta-button {
+    font-family: var(--fuente-menu);
+    background-color: var(--color-principal) !important;
+    color: white !important;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none !important;
+}
+
+.cta-button:hover {
+    background-color: var(--color-acento) !important;
+    transform: translateY(-3px);
+}
+
+
+/* ======================================= */
+/* ======== Secciones Principales ======== */
+/* ======================================= */
+
+.main-content {
+    padding-top: 80px; /* Espacio para el header fijo */
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-title {
+    font-family: var(--fuente-titulo);
+    font-size: 8rem;
+    font-weight: normal;
+    color: var(--color-claro);
+    animation: fadeInDown 1.5s ease-out forwards;
+}
+
+.hero-subtitle {
+    font-family: var(--fuente-menu);
+    font-size: 1.5rem;
+    color: var(--color-claro);
+    animation: fadeInUp 1.5s ease-out 0.5s forwards;
+    opacity: 0; /* Empieza invisible */
+}
+
+/* ABOUT SECTION (Glassmorphism) */
+.about-section {
+    padding: 4rem 2rem;
+    /* El efecto de cristal */
+    background: rgba(44, 27, 71, 0.15); /* Fondo ligeramente transparente de color oscuro */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(220, 202, 233, 0.3);
+    border-bottom: 1px solid rgba(220, 202, 233, 0.3);
+}
+
+.about-image img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--color-acento);
+    box-shadow: 0 0 20px rgba(147, 86, 160, 0.5);
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    color: var(--color-claro);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-family: var(--fuente-principal); /* Usamos Anton para headers */
+}
+
+.about-text p {
+    font-family: var(--fuente-menu);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* PORTFOLIO PREVIEW */
+.portfolio-preview {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    font-family: var(--fuente-principal);
+}
+
+.preview-grid .preview-item {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--color-oscuro);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.preview-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.preview-item img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* CONTACT SECTION */
+.contact-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/* El formulario de contacto ahora usa el estilo de cristal */
+.contact-form {
+    background: rgba(44, 27, 71, 0.35); 
+    backdrop-filter: blur(10px);           
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem;                       
+    border-radius: 15px;                   
+    border: 1px solid rgba(220, 202, 233, 0.2); 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: rgba(11, 2, 5, 0.5); /* Fondo oscuro semi-transparente */
+    border: 2px solid var(--color-oscuro);
+    border-radius: 8px;
+    color: var(--color-claro);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 10px rgba(114, 76, 157, 0.8);
+}
+
+
+/* ======================================= */
+/* ======== GALERÍA DE TRABAJO ======== */
+/* ======================================= */
+
+.gallery-page {
+    padding-top: 100px;
+    padding-bottom: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.gallery-title {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    font-family: var(--fuente-principal);
+}
+
+.gallery-category {
+    padding: 2rem 0;
+}
+
+.gallery-category h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 5px solid var(--color-principal);
+    text-transform: uppercase;
+    font-family: var(--fuente-principal);
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 3px solid var(--color-claro);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer; /* Indica que es clickeable */
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 5rem;
+    }
+    .about-container, .contact-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-image img {
+        width: 100%;
+        height: auto;
+        max-width: 300px;
+    }
+    .contact-image {
+        display: none; /* Ocultamos la imagen de la fotógrafa en móviles para ahorrar espacio */
+    }
+}
+
+
+/* ======================================= */
+/* ======== Pie de Página (Footer) ======== */
+/* ======================================= */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba(11, 2, 5, 0.9); /* Un poco más sólido */
+    font-family: var(--fuente-menu);
+    border-top: 1px solid var(--color-oscuro);
+}
+
+.social-links a {
+    color: var(--color-claro);
+    font-size: 1.8rem;
+    margin: 0 1rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-principal);
+}
+
+
+/* ======================================= */
+/* ======== MODAL LIGHTBOX (Bootstrap) ======== */
+/* ======================================= */
+
+/* Aseguramos que el contenido dentro del modal sea oscuro */
+.modal-content {
+    background-color: var(--color-fondo) !important;
+    color: var(--color-claro) !important;
+}
+
+.modal-header {
+    border-bottom-color: var(--color-oscuro) !important;
+}
+
+.btn-close {
+    filter: invert(1); /* Hace que la X de cerrar sea visible en el fondo oscuro */
+}
+
+.lightbox-img {
+    width: 100%;
+    height: auto;
+    max-height: 85vh; /* Limita la altura a 85% del viewport para que quepa */
+    object-fit: contain; /* Asegura que la imagen completa se vea */
+}
